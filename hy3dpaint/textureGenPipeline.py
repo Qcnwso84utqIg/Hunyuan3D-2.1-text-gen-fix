@@ -46,8 +46,10 @@ class Hunyuan3DPaintConfig:
 
         self.raster_mode = "cr"
         self.bake_mode = "back_sample"
-        self.render_size = 1024 * 2
-        self.texture_size = 1024 * 4
+        # Scale bake sizes with requested diffusion resolution:
+        # 512 -> 1024, 768 -> 1536, 1024 -> 2048
+        self.render_size = int(np.clip(int(resolution) * 2, 1024, 2048))
+        self.texture_size = self.render_size * 2
         self.max_selected_view_num = max_num_view
         self.resolution = resolution
         self.bake_exp = 4
